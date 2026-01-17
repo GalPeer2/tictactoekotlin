@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">TicTacToe</string>
+    <string name="subtitle">Jetpack Compose</string>
+    <string name="x_wins">X wins!</string>
+    <string name="o_wins">O wins!</string>
+    <string name="draw">It\'s a draw</string>
+    <string name="x_turn">X\'s turn</string>
+    <string name="o_turn">O\'s turn</string>
+    <string name="new_game">New Game</string>
+</resources>
