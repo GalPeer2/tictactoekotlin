@@ -205,11 +205,13 @@ fun TurnSection(isXTurn: Boolean, winner: String?, isDraw: Boolean) {
     ) {
         TurnIndicator(
             label = stringResource(R.string.x_turn),
-            isActive = isXTurn && winner == null && !isDraw
+            isActive = isXTurn && winner == null && !isDraw,
+            activeColor = Color.Red
         )
         TurnIndicator(
             label = stringResource(R.string.o_turn),
-            isActive = !isXTurn && winner == null && !isDraw
+            isActive = !isXTurn && winner == null && !isDraw,
+            activeColor = Color.Blue
         )
     }
 }
@@ -223,35 +225,38 @@ fun StatusSection(winner: String?, isDraw: Boolean) {
     ) {
         StatusText(
             text = stringResource(R.string.x_wins),
-            isHighlighted = winner == "X"
+            isHighlighted = winner == "X",
+            highlightColor = Color.Red
         )
         StatusText(
             text = stringResource(R.string.o_wins),
-            isHighlighted = winner == "O"
+            isHighlighted = winner == "O",
+            highlightColor = Color.Blue
         )
         StatusText(
             text = stringResource(R.string.draw),
-            isHighlighted = isDraw
+            isHighlighted = isDraw,
+            highlightColor = Color.Gray
         )
     }
 }
 
 @Composable
-fun StatusText(text: String, isHighlighted: Boolean) {
+fun StatusText(text: String, isHighlighted: Boolean, highlightColor: Color = Color.Blue) {
     Text(
         text = text,
-        color = if (isHighlighted) Color.Blue else Color.Gray,
+        color = if (isHighlighted) highlightColor else Color.Gray,
         fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal,
         modifier = Modifier.padding(horizontal = 8.dp)
     )
 }
 
 @Composable
-fun TurnIndicator(label: String, isActive: Boolean) {
+fun TurnIndicator(label: String, isActive: Boolean, activeColor: Color = Color.Gray) {
     Text(
         text = label,
         fontSize = 18.sp,
         fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
-        color = if (isActive) Color.Black else Color.Gray
+        color = if (isActive) activeColor else Color.Gray
     )
 }
