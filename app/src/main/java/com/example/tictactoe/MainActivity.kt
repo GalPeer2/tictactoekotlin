@@ -252,7 +252,7 @@ fun StatusText(text: String, isHighlighted: Boolean, highlightColor: Color = Col
 }
 
 @Composable
-fun TurnIndicator(label: String, isActive: Boolean, activeColor: Color = Color.Black) {
+fun TurnIndicator(label: String, isActive: Boolean, activeColor: Color = Color.Gray) {
     Text(
         text = label,
         fontSize = 18.sp,
